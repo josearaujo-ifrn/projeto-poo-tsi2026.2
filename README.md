@@ -1,7 +1,7 @@
 # Nome do Projeto
 Descrição em 2 ou 3 linhas: qual problema o sistema resolve e para quem.
 ## Integrantes
-- Nome completo do integrante 1
+- Dayvison Alexandre Soares da Silva
 - Nome completo do integrante 2
 - Nome completo do integrante 3
 Disciplina: Programação Orientada a Objetos — TSI/IFRN
