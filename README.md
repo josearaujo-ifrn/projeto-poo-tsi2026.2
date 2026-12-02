@@ -3,7 +3,7 @@ Descrição em 2 ou 3 linhas: qual problema o sistema resolve e para quem.
 ## Integrantes
 - Dayvison Alexandre Soares da Silva
 - José Antonio Silva de Araujo
-- Nome completo do integrante 3
+- Nome completo do integrante 3 
 - Nome completo do integrante 4
 Disciplina: Programação Orientada a Objetos — TSI/IFRN
 Tema escolhido: Eventos com ingresso
