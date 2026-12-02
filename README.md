@@ -2,17 +2,18 @@
 Descrição em 2 ou 3 linhas: qual problema o sistema resolve e para quem.
 ## Integrantes
 - Dayvison Alexandre Soares da Silva
-- Nome completo do integrante 2
+- José Antonio Silva de Araujo
 - Nome completo do integrante 3
+- Nome completo do integrante 4
 Disciplina: Programação Orientada a Objetos — TSI/IFRN
-Tema escolhido: <tema>
+Tema escolhido: Eventos com ingresso
 ## Requisitos
 - Python 3.10 ou superior
 - Git
 - Sistema operacional em que foi testado: <Windows 11 / Ubuntu 22.04 / macOS>
 ## Instalação
 1. Clone o repositório:
-git clone <url-do-repositorio>
+git clone https://github.com/josearaujo-ifrn/projeto-poo-tsi2026.2
 cd <pasta-do-projeto>
 2. Crie e ative o ambiente virtual:
 Windows: python -m venv .venv e depois .venv\Scripts\activate
@@ -31,9 +32,6 @@ python main.py
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
 ## Capturas de tela
-
-20
-
 ![Tela principal](docs/img/tela_principal.png)
 ## Decisões de modelagem
 Classe abstrata e subclasses escolhidas; composições e agregações adotadas e por quê.
