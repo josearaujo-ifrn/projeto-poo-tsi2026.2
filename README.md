@@ -1,20 +1,22 @@
-# Nome do Projeto
-Descrição em 2 ou 3 linhas: qual problema o sistema resolve e para quem.
+# Eventos com ingresso
+Esse sistema de eventos possui o objetivo de auxiliar no gerencimento de eventos e de venda de ingressos. A aplicação permite cadastrar eventos, organizar setores, registrar compradores, realizar vendas e cancelamentos de ingressos, acompanhar informações sobre a bilheteria e a ocupação dos setores.
 ## Integrantes
 - Alison Felipe Garcia
 - Dayvison Alexandre Soares da Silva
 - Enzo Guilherme Caetano Pontes
 - José Antonio Silva de Araujo
+
 Disciplina: Programação Orientada a Objetos — TSI/IFRN
+
 Tema escolhido: Eventos com ingresso
 ## Requisitos
 - Python 3.10 ou superior
 - Git
-- Sistema operacional em que foi testado: <Windows 11 / Ubuntu 22.04 / macOS>
+- Sistema operacional em que foi testado: Windows 11
 ## Instalação
 1. Clone o repositório:
-git clone https://github.com/josearaujo-ifrn/projeto-poo-tsi2026.2
-cd <pasta-do-projeto>
+- git clone https://github.com/josearaujo-ifrn/projeto-poo-tsi2026.2
+- cd projeto-poo-tsi2026.2/
 2. Crie e ative o ambiente virtual:
 Windows: python -m venv .venv e depois .venv\Scripts\activate
 Linux/macOS: python3 -m venv .venv e depois source .venv/bin/activate
