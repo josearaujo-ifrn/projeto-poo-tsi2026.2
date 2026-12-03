@@ -1,10 +1,10 @@
 # Nome do Projeto
 Descrição em 2 ou 3 linhas: qual problema o sistema resolve e para quem.
 ## Integrantes
-- Dayvison Alexandre Soares da Silva
-- José Antonio Silva de Araujo
 - Alison Felipe Garcia
-- Nome completo do integrante 4
+- Dayvison Alexandre Soares da Silva
+- Enzo Guilherme Caetano Pontes
+- José Antonio Silva de Araujo
 Disciplina: Programação Orientada a Objetos — TSI/IFRN
 Tema escolhido: Eventos com ingresso
 ## Requisitos
