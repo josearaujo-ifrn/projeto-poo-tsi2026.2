@@ -1,5 +1,5 @@
 # Eventos com ingresso
-Esse sistema de eventos possui o objetivo de auxiliar no gerencimento de eventos e de venda de ingressos. A aplicação permite cadastrar eventos, organizar setores, registrar compradores, realizar vendas e cancelamentos de ingressos, acompanhar informações sobre a bilheteria e a ocupação dos setores.
+Esse sistema de eventos possui o objetivo de auxiliar no gerenciamento de eventos e de venda de ingressos. A aplicação permite cadastrar eventos, organizar setores, registrar compradores, realizar vendas e cancelamentos de ingressos, acompanhar informações sobre a bilheteria e a ocupação dos setores.
 ## Integrantes
 - Alison Felipe Garcia
 - Dayvison Alexandre Soares da Silva
