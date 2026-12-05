@@ -1,15 +1,9 @@
-# Ambientes virtuais
 .venv/
 venv/
-env/
-
-# Cache do Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# IDEs e Sistema
-.vscode/
+*.db
+*.sqlite
+*.sqlite3
 .idea/
-.DS_Store
-Thumbs.db
+.vscode/

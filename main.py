@@ -1,15 +1,25 @@
+"""Ponto de entrada: execute com `python main.py`."""
 import sys
-from PySide6.QtWidgets import QApplication
-from interface.janela_principal import JanelaPrincipal
+import traceback
+
+from PySide6.QtWidgets import QApplication, QMessageBox
+from dados.banco_dados import BancoDados
 
 
-def main() -> None:
+def main() -> int:
     app = QApplication(sys.argv)
-    app.setStyle("Fusion")
-    janela = JanelaPrincipal()
-    janela.show()
-    sys.exit(app.exec())
+    try:
+        from interface.janela_principal import JanelaPrincipal
+        banco = BancoDados()
+        bilheteria = banco.carregar_modelo()
+        janela = JanelaPrincipal(bilheteria, banco)
+        janela.show()
+        return app.exec()
+    except Exception as erro:
+        traceback.print_exc()
+        QMessageBox.critical(None, "Falha ao iniciar", f"Não foi possível iniciar o sistema.\n\n{erro}")
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
