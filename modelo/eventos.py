@@ -1,6 +1,6 @@
 from datetime import datetime
-from setores import Setor
-from excecoes import SetorNaoEncontradoError, RemocaoNaoPermitidaError
+from .setores import Setor
+from .excecoes import SetorNaoEncontradoError, RemocaoNaoPermitidaError
 
 class Evento:
     def __init__(self, nome: str, local: str, data_hora: datetime) -> None:

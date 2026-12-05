@@ -1,7 +1,7 @@
-from ingressos import Ingresso
-from compradores import Comprador
-from eventos import Evento
-from excecoes import LimitePorCompraError, EventoEncerradoError, SetorNaoEncontradoError, CancelamentoNaoPermitidoError
+from .ingressos import Ingresso
+from .compradores import Comprador
+from .eventos import Evento
+from .excecoes import LimitePorCompraError, EventoEncerradoError, SetorNaoEncontradoError, CancelamentoNaoPermitidoError
 from datetime import datetime, timedelta
 
 class Compra:

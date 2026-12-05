@@ -1,5 +1,5 @@
-from ingressos import Ingresso 
-from excecoes import SetorLotadoError, LimiteMeiaEntradaError, IngressoNaoEncontradoError
+from .ingressos import Ingresso 
+from .excecoes import SetorLotadoError, LimiteMeiaEntradaError, IngressoNaoEncontradoError
 
 class Setor:
     def __init__(self, nome: str, capacidade: int, preco_base: float) -> None:

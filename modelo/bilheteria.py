@@ -1,6 +1,6 @@
-from eventos import Evento
-from compradores import Comprador
-from compras import Compra
+from .eventos import Evento
+from .compradores import Comprador
+from .compras import Compra
 
 class Bilheteria:
     def __init__(self) -> None:
