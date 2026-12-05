@@ -1,5 +1,8 @@
-from .ingressos import Ingresso 
+from __future__ import annotations
 from .excecoes import SetorLotadoError, LimiteMeiaEntradaError, IngressoNaoEncontradoError
+from typing import TYPE_CHECKING 
+if TYPE_CHECKING: # tava acontecendo erro de import circular
+    from .ingressos import Ingresso 
 
 class Setor:
     def __init__(self, nome: str, capacidade: int, preco_base: float) -> None:

@@ -1,6 +1,9 @@
+from __future__ import annotations
 from abc import ABC, abstractmethod
 from uuid import uuid4
-from .setores import Setor
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from .setores import Setor
 
 class Ingresso(ABC):
     def __init__(self, setor: Setor) -> None:
