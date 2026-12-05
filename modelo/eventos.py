@@ -1,6 +1,6 @@
 from datetime import datetime
 from .setores import Setor
-from .excecoes import SetorNaoEncontradoError, RemocaoNaoPermitidaError
+from .excecoes import SetorNaoEncontradoError, RemocaoNaoPermitidaError, NomeInvalidoError, LocalInvalidoError, DataInvalidaError, SetorJaAdicionadoError
 
 class Evento:
     def __init__(self, nome: str, local: str, data_hora: datetime) -> None:
@@ -16,7 +16,7 @@ class Evento:
     @nome.setter
     def nome(self, nome: str) -> None:
         if nome.strip() == "":
-            raise ValueError("O nome não deve estar vazio.")
+            raise NomeInvalidoError("O nome não deve estar vazio.")
         self._nome = nome.strip()
 
     @property
@@ -26,7 +26,7 @@ class Evento:
     @local.setter
     def local(self, local: str) -> None:
         if local.strip() == "":
-            raise ValueError("O local não deve estar vazio.")
+            raise LocalInvalidoError("O local não deve estar vazio.")
         self._local = local.strip()
 
     @property
@@ -36,7 +36,7 @@ class Evento:
     @data_hora.setter
     def data_hora(self, data_hora: datetime) -> None:
         if data_hora < datetime.now():
-            raise ValueError("A hora já passou.")
+            raise DataInvalidaError("A hora já passou.")
         self._data_hora = data_hora
 
     @property
@@ -56,7 +56,7 @@ class Evento:
 
     def adicionar_setor(self, setor: Setor) -> None:
         if setor in self._setores:
-            raise ValueError("Esse setor já está adicionado.")
+            raise SetorJaAdicionadoError("Esse setor já está adicionado.")
         self._setores.append(setor)
 
     def remover_setor(self, setor: Setor) -> None:

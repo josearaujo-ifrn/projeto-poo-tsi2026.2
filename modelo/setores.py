@@ -1,7 +1,7 @@
 from __future__ import annotations
-from .excecoes import SetorLotadoError, LimiteMeiaEntradaError, IngressoNaoEncontradoError
+from .excecoes import SetorLotadoError, LimiteMeiaEntradaError, IngressoNaoEncontradoError, CapacidadeInvalidaError, PrecoInvalidoError, IngressoJaAdicionadoError
 from typing import TYPE_CHECKING 
-if TYPE_CHECKING: # tava acontecendo erro de import circular
+if TYPE_CHECKING:
     from .ingressos import Ingresso 
 
 class Setor:
@@ -28,9 +28,9 @@ class Setor:
     @capacidade.setter
     def capacidade(self, capacidade: int) -> None:
         if capacidade <= 0:
-            raise ValueError("A capacidade deve ser um número maior que 0.")
+            raise CapacidadeInvalidaError("A capacidade deve ser um número maior que 0.")
         if capacidade < len(self._ingressos_vendidos):
-            raise ValueError("A capacidade deve ser um número maior que a quantidade de ingressos vendidos.")
+            raise CapacidadeInvalidaError("A capacidade deve ser um número maior que a quantidade de ingressos vendidos.")
         self._capacidade = capacidade
 
     @property
@@ -40,7 +40,7 @@ class Setor:
     @preco_base.setter
     def preco_base(self, preco_base: float) -> None:
         if preco_base <= 0:
-            raise ValueError("O preço base deve ser um número maior que 0.")
+            raise PrecoInvalidoError("O preço base deve ser um número maior que 0.")
         self._preco_base = preco_base
 
     @property
@@ -78,7 +78,7 @@ class Setor:
                 raise LimiteMeiaEntradaError("O setor está com limite de meia entrada.")
         
         if ingresso in self._ingressos_vendidos:
-            raise ValueError("Esse ingresso já foi adicionado antes.")
+            raise IngressoJaAdicionadoError("Esse ingresso já foi adicionado antes.")
         
         self._ingressos_vendidos.append(ingresso)
 

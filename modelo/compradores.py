@@ -1,3 +1,5 @@
+from .excecoes import NomeInvalidoError, CpfInvalidoError, EmailInvalidoError
+
 class Comprador:
     def __init__(self, nome: str, cpf: str, email: str) -> None:
         self.nome = nome
@@ -11,9 +13,9 @@ class Comprador:
     @nome.setter
     def nome(self, nome: str) -> None:
         if nome.strip() == "":
-            raise ValueError("O nome não deve estar vazio.")
+            raise NomeInvalidoError("O nome não deve estar vazio.")
         if len(nome) < 3:
-            raise ValueError("O nome deve ter ao menos 3 letras.")
+            raise NomeInvalidoError("O nome deve ter ao menos 3 letras.")
         self._nome = nome.strip()
 
     @property
@@ -23,9 +25,9 @@ class Comprador:
     @cpf.setter
     def cpf(self, cpf: str) -> None:
         if cpf.strip() == "":
-            raise ValueError("O CPF não deve estar vazio.")
+            raise CpfInvalidoError("O CPF não deve estar vazio.")
         if len(cpf.strip()) != 11 or not cpf.isdigit():
-            raise ValueError("O CPF deve ter 11 números.")
+            raise CpfInvalidoError("O CPF deve ter 11 números.")
         self._cpf = cpf.strip()
 
     @property
@@ -35,9 +37,9 @@ class Comprador:
     @email.setter
     def email(self, email: str) -> None:
         if email.strip() == "":
-            raise ValueError("O email não deve estar vazio.")
+            raise EmailInvalidoError("O email não deve estar vazio.")
         if "@" not in email or "." not in email:
-            raise ValueError("O Email digitado está inválido.")
+            raise EmailInvalidoError("O Email digitado está inválido.")
         self._email = email.strip()
 
     def __str__(self):

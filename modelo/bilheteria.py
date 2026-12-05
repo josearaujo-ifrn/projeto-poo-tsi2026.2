@@ -1,6 +1,7 @@
 from .eventos import Evento
 from .compradores import Comprador
 from .compras import Compra
+from .excecoes import EventoJaAdicionadoError, RemocaoNaoPermitidaError, CpfJaCadastradoError, CompradorNaoEncontradoError, EventoNaoEncontradoError, CompraJaAdicionadaError, CompraNaoEncontradaError, QuantidadeInvalidaError
 
 class Bilheteria:
     def __init__(self) -> None:
@@ -22,36 +23,36 @@ class Bilheteria:
 
     def adicionar_evento(self, evento: Evento) -> None:
         if evento in self._eventos:
-            raise ValueError("Esse evento já foi adicionado.")
+            raise EventoJaAdicionadoError("Esse evento já foi adicionado.")
         self._eventos.append(evento)
 
     def remover_evento(self, evento: Evento) -> None:
         if evento not in self._eventos:
-            raise ValueError("Esse evento não está adicionado.")
+            raise RemocaoNaoPermitidaError("Esse evento não está adicionado.")
         if evento.tem_ingressos_vendidos:
-            raise ValueError("Não é possivel remover eventos com ingressos vendidos.")
+            raise RemocaoNaoPermitidaError("Não é possivel remover eventos com ingressos vendidos.")
         self._eventos.remove(evento)
 
     def adicionar_comprador(self, comprador: Comprador) -> None:
         for comprador_cadastrado in self._compradores:
             if comprador.cpf == comprador_cadastrado.cpf:
-                raise ValueError("Esse comprador possui um CPF já usado por outro comprador.")
+                raise CpfJaCadastradoError("Esse comprador possui um CPF já usado por outro comprador.")
         self._compradores.append(comprador)
 
     def fazer_compra(self, compra: Compra) -> None:
         if compra in self._compras:
-            raise ValueError("Essa compra já foi feita.")
+            raise CompraJaAdicionadaError("Essa compra já foi feita.")
         if compra.comprador not in self._compradores:
-            raise ValueError("Esse comprador não foi adicionado.")
+            raise CompradorNaoEncontradoError("Esse comprador não foi adicionado.")
         if compra.evento not in self._eventos:
-            raise ValueError("Esse evento não foi adicionado.")
+            raise EventoNaoEncontradoError("Esse evento não foi adicionado.")
         if compra.quantidade_ingressos == 0:
-            raise ValueError("A compra deve ter no mínimo 1 ingresso.")
+            raise QuantidadeInvalidaError("A compra deve ter no mínimo 1 ingresso.")
         self._compras.append(compra)
 
     def cancelar_compra(self, compra: Compra) -> None:
         if compra not in self._compras:
-            raise ValueError("Essa compra não foi feita.")
+            raise CompraNaoEncontradaError("Essa compra não foi feita.")
         compra.cancelar_compra()
 
     def calcular_receita(self) -> None:

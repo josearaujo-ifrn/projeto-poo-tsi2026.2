@@ -1,7 +1,7 @@
 from .ingressos import Ingresso
 from .compradores import Comprador
 from .eventos import Evento
-from .excecoes import LimitePorCompraError, EventoEncerradoError, SetorNaoEncontradoError, CancelamentoNaoPermitidoError
+from .excecoes import LimitePorCompraError, EventoEncerradoError, SetorNaoEncontradoError, CancelamentoNaoPermitidoError, IngressoJaAdicionadoError, CompraJaCanceladaError
 from datetime import datetime, timedelta
 
 class Compra:
@@ -33,7 +33,7 @@ class Compra:
 
     def comprar_ingresso(self, ingresso: Ingresso) -> None:
         if ingresso in self._ingressos: 
-            raise ValueError("Esse ingresso já foi comprado.")
+            raise IngressoJaAdicionadoError("Esse ingresso já foi comprado.")
         if self.quantidade_ingressos >= 6:
             raise LimitePorCompraError("Limite de compra excedido.")
         if self.evento.ja_aconteceu:
@@ -41,7 +41,7 @@ class Compra:
         if ingresso.setor not in self._evento.setores:
             raise SetorNaoEncontradoError("O ingresso não pertence a esse setor.")
         if self.esta_cancelada:
-            raise ValueError("A compra já foi cancelada.")
+            raise CompraJaCanceladaError("A compra já foi cancelada.")
         ingresso.setor.adicionar_ingresso(ingresso)    
         self._ingressos.append(ingresso)
 
