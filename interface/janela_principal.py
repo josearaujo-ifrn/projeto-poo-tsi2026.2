@@ -12,8 +12,6 @@ from PySide6.QtWidgets import (
     QTableWidgetItem, QVBoxLayout, QWidget,
 )
 from dados.banco_dados import BancoDados
-from modelo_compat import preparar_imports_modelo
-preparar_imports_modelo()
 from modelo.compradores import Comprador
 from modelo.compras import Compra
 from modelo.eventos import Evento
@@ -279,6 +277,7 @@ class JanelaPrincipal(QMainWindow):
             self.banco.atualizar_evento(self._evento_id, nome, local, data)
             mensagem = "Evento atualizado com sucesso."
         self._recarregar_modelo()
+        self._limpar_evento()
         self._atualizar_telas()
         QMessageBox.information(self, "Eventos", mensagem)
 
@@ -466,7 +465,7 @@ class JanelaPrincipal(QMainWindow):
         tipo = str(self.v_tipo.currentData())
         setor = self.banco.setores_modelo[setor_id]
         classes = {"inteira": IngressoInteira, "meia": IngressoMeia, "vip": IngressoVIP}
-        preco = classes[tipo](setor).calcular_preco()
+        preco = classes[tipo](setor).calcular_preco(setor.preco_base)
         if not self.carrinho:
             self._carrinho_evento_id = evento_id
         self.carrinho.append({"setor_id": setor_id, "tipo": tipo, "preco": preco})
@@ -599,10 +598,16 @@ class JanelaPrincipal(QMainWindow):
                        self.banco._data(evento["data_hora"]).strftime("%d/%m/%Y %H:%M")]
             for coluna, valor in enumerate(valores):
                 self.tab_eventos.setItem(linha, coluna, QTableWidgetItem(str(valor)))
-        if eventos:
-            linha_atual = next((i for i in range(len(eventos))
-                                if eventos[i]["id"] == self._evento_id), 0)
-            self.tab_eventos.selectRow(linha_atual)
+        if eventos and self._evento_id is not None:
+            linha_atual = next(
+                (i for i in range(len(eventos))
+                if eventos[i]["id"] == self._evento_id),
+                None
+            )
+
+            if linha_atual is not None:
+                self.tab_eventos.selectRow(linha_atual)
+
         else:
             self._limpar_evento()
 

@@ -1,0 +1,102 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.30", nodesep="0.34", ranksep="0.60", splines=polyline, fontname="Arial", labelloc="t", label="Sistema de Bilheteria — Diagrama de Classes", fontsize=22];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=9, color="#455A64", arrowsize=0.8];
+
+  subgraph cluster_dominio {
+    label="Modelo de domínio";
+    color="#90A4AE"; style="rounded"; penwidth=1.2; fontsize=15; fontname="Arial";
+    Bilheteria [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#365F91">
+        <TR><TD BGCOLOR="#DCE8F5"><B>Bilheteria</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- _eventos: list[Evento]<BR ALIGN="LEFT"/>- _compradores: list[Comprador]<BR ALIGN="LEFT"/>- _compras: list[Compra]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ adicionar_evento()<BR ALIGN="LEFT"/>+ remover_evento()<BR ALIGN="LEFT"/>+ adicionar_comprador()<BR ALIGN="LEFT"/>+ fazer_compra()<BR ALIGN="LEFT"/>+ cancelar_compra()<BR ALIGN="LEFT"/>+ calcular_receita(evento)</TD></TR>
+      </TABLE>
+    >];
+    Evento [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#38745A">
+        <TR><TD BGCOLOR="#DDEEDD"><B>Evento</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- _nome: str<BR ALIGN="LEFT"/>- _local: str<BR ALIGN="LEFT"/>- _data_hora: datetime<BR ALIGN="LEFT"/>- _setores: list[Setor]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ adicionar_setor()<BR ALIGN="LEFT"/>+ remover_setor()</TD></TR>
+      </TABLE>
+    >];
+    Setor [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#38745A">
+        <TR><TD BGCOLOR="#DDEEDD"><B>Setor</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- _nome: str<BR ALIGN="LEFT"/>- _capacidade: int<BR ALIGN="LEFT"/>- _preco_base: float<BR ALIGN="LEFT"/>- _ingressos_vendidos: list[Ingresso]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ adicionar_ingresso()<BR ALIGN="LEFT"/>+ remover_ingresso()<BR ALIGN="LEFT"/>+ vagas_disponiveis<BR ALIGN="LEFT"/>+ limite_meia_entrada</TD></TR>
+      </TABLE>
+    >];
+    Comprador [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#38745A">
+        <TR><TD BGCOLOR="#DDEEDD"><B>Comprador</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- _nome: str<BR ALIGN="LEFT"/>- _cpf: str<BR ALIGN="LEFT"/>- _email: str</TD></TR>
+        <TR><TD ALIGN="LEFT">+ __str__()<BR ALIGN="LEFT"/>+ __eq__()</TD></TR>
+      </TABLE>
+    >];
+    Compra [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#38745A">
+        <TR><TD BGCOLOR="#DDEEDD"><B>Compra</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- _comprador: Comprador<BR ALIGN="LEFT"/>- _evento: Evento<BR ALIGN="LEFT"/>- _ingressos: list[Ingresso]<BR ALIGN="LEFT"/>- _compra_cancelada: bool</TD></TR>
+        <TR><TD ALIGN="LEFT">+ comprar_ingresso()<BR ALIGN="LEFT"/>+ cancelar_compra()<BR ALIGN="LEFT"/>+ calcular_total()</TD></TR>
+      </TABLE>
+    >];
+    Ingresso [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#365F91">
+        <TR><TD BGCOLOR="#DCE8F5"><B>Ingresso</B><BR/><I>&lt;&lt;abstract&gt;&gt;</I></TD></TR>
+        <TR><TD ALIGN="LEFT">- _codigo: str<BR ALIGN="LEFT"/>- _setor: Setor</TD></TR>
+        <TR><TD ALIGN="LEFT">+ tipo: str<BR ALIGN="LEFT"/>+ calcular_preco(preco_base): float</TD></TR>
+      </TABLE>
+    >];
+    Inteira [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#365F91">
+        <TR><TD BGCOLOR="#DCE8F5"><B>IngressoInteira</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ tipo: str<BR ALIGN="LEFT"/>+ calcular_preco(): float</TD></TR>
+      </TABLE>
+    >];
+    Meia [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#365F91">
+        <TR><TD BGCOLOR="#DCE8F5"><B>IngressoMeia</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ tipo: str<BR ALIGN="LEFT"/>+ calcular_preco(): float</TD></TR>
+      </TABLE>
+    >];
+    VIP [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#365F91">
+        <TR><TD BGCOLOR="#DCE8F5"><B>IngressoVIP</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ tipo: str<BR ALIGN="LEFT"/>+ calcular_preco(): float</TD></TR>
+      </TABLE>
+    >];
+    ResumoSetor [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9A6B20">
+        <TR><TD BGCOLOR="#FFF0CE"><B>ResumoSetor</B><BR/><I>&lt;&lt;dataclass frozen&gt;&gt;</I></TD></TR>
+        <TR><TD ALIGN="LEFT">nome, capacidade<BR ALIGN="LEFT"/>vendidos, disponiveis<BR ALIGN="LEFT"/>ocupacao_percentual</TD></TR>
+      </TABLE>
+    >];
+    ResumoBilheteria [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#9A6B20">
+        <TR><TD BGCOLOR="#FFF0CE"><B>ResumoBilheteria</B><BR/><I>&lt;&lt;dataclass frozen&gt;&gt;</I></TD></TR>
+        <TR><TD ALIGN="LEFT">evento: str<BR ALIGN="LEFT"/>quantidade por tipo<BR ALIGN="LEFT"/>quantidade_total: int<BR ALIGN="LEFT"/>receita_total: float<BR ALIGN="LEFT"/>setores: tuple[ResumoSetor]</TD></TR>
+      </TABLE>
+    >];
+
+    {rank=same; Bilheteria; Evento; Setor;}
+    {rank=same; Comprador; Compra; Ingresso;}
+    {rank=same; Inteira; Meia; VIP;}
+    {rank=same; ResumoBilheteria; ResumoSetor;}
+
+    Bilheteria -> Evento [dir=both, arrowtail=odiamond, arrowhead=none, label=" agrega 0..*"];
+    Bilheteria -> Comprador [dir=both, arrowtail=odiamond, arrowhead=none, label=" agrega 0..*"];
+    Bilheteria -> Compra [label="registra 0..*"];
+    Evento -> Setor [dir=both, arrowtail=diamond, arrowhead=none, label=" compõe 0..*"];
+    Compra -> Ingresso [dir=both, arrowtail=diamond, arrowhead=none, label=" compõe 1..6"];
+    Compra -> Comprador [label="associa 1"];
+    Compra -> Evento [label="para 1"];
+    Ingresso -> Setor [label="pertence a 1"];
+    Ingresso -> Inteira [dir=back, arrowhead=empty, label="herança"];
+    Ingresso -> Meia [dir=back, arrowhead=empty];
+    Ingresso -> VIP [dir=back, arrowhead=empty];
+    Bilheteria -> ResumoBilheteria [style=dashed, label="retorna"];
+    ResumoBilheteria -> ResumoSetor [dir=both, arrowtail=diamond, arrowhead=none, label="contém 0..*"];
+  }
+
+}

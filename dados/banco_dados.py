@@ -333,8 +333,7 @@ class BancoDados:
         relacionamentos. As regras de negócio continuam sendo chamadas nas
         operações feitas pelo usuário.
         """
-        from modelo_compat import preparar_imports_modelo
-        preparar_imports_modelo()
+
         from modelo.bilheteria import Bilheteria
         from modelo.compradores import Comprador
         from modelo.compras import Compra
