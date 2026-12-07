@@ -34,7 +34,11 @@ python main.py
 | F5 | Cancelamento de compras | Completa |
 | F6 | Bilheteria | Completa |
 ## Estrutura do projeto
-(árvore resumida de pastas e módulos, com uma linha sobre cada pacote)
+```text
+projeto-poo-tsi2026.2/
+├── main.py                       # Inicialização da aplicação PySide6
+├── requirements.txt              # Dependência com versão fixada
+├── README.md                     # Guia de instalação, execução e visão geral
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
