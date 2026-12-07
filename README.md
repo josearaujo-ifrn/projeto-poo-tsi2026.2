@@ -35,6 +35,7 @@ python main.py
 - Diagrama de classes: docs/diagrama_de_classes.md
 ## Capturas de tela
 ![Tela principal](docs/img/tela_principal.png)
+![Tela de Venda de Ingressos](docs/img/tela_venda_ingressos.png)
 ## Decisões de modelagem
 Classe abstrata e subclasses escolhidas; composições e agregações adotadas e por quê.
 ## Referências e uso de ferramentas
