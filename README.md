@@ -44,6 +44,11 @@ projeto-poo-tsi2026.2/
 │   ├── __init__.py
 │   ├── bilheteria.py
 │   ├── compradores.py
+│   ├── compras.py
+│   ├── eventos.py
+│   ├── excecoes.py
+│   ├── ingressos.py
+│   └── setores.py
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
