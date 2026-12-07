@@ -30,6 +30,7 @@ python main.py
 | F1 | Gestão de eventos | Completa |
 | F2 | Gestão de setores | Completa |
 | F3 | Gestão de compradores | Completa |
+| F4 | Venda de ingressos | Completa |
 ## Estrutura do projeto
 (árvore resumida de pastas e módulos, com uma linha sobre cada pacote)
 ## Documentação
