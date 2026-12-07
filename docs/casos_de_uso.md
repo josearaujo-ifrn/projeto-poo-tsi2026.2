@@ -79,3 +79,12 @@ flowchart LR
 **Objetivo:** cadastrar, consultar, editar e excluir os compradores.
 
 **Pré-condições:** a aplicação está aberta e a aba “Compradores” está disponível.
+
+**Fluxo principal:**
+
+1. O atendente informa nome, CPF e e-mail.
+2. Seleciona “Salvar comprador”.
+3. O modelo valida nome, CPF e e-mail; o banco grava o registro.
+4. A tabela de compradores é atualizada.
+5. Para editar, o atendente seleciona um registro, altera os campos e salva.
+6. Para excluir, seleciona um comprador e confirma.
