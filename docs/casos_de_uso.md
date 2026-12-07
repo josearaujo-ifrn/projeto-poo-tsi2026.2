@@ -28,3 +28,10 @@ flowchart LR
 ```
 
 ## F1: Gerenciar eventos
+
+**Ator principal:** Atendente/Operador.  
+**Objetivo:** cadastrar, consultar, editar e excluir os eventos administrados pela produtora.
+
+**Pré-condições:** a aplicação está aberta e a aba “Eventos e setores” está disponível.
+
+**Fluxo principal:**
