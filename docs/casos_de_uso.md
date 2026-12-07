@@ -88,3 +88,9 @@ flowchart LR
 4. A tabela de compradores é atualizada.
 5. Para editar, o atendente seleciona um registro, altera os campos e salva.
 6. Para excluir, seleciona um comprador e confirma.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Nome com menos de três caracteres, CPF diferente de 11 dígitos ou e-mail inválido: o sistema apresenta uma mensagem e não grava.
+- A2. CPF já cadastrado: a restrição de unicidade do banco impede a duplicidade.
+- A3. Comprador com compras registradas: a exclusão é impedida para preservar o histórico.
