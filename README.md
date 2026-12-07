@@ -59,6 +59,12 @@ projeto-poo-tsi2026.2/
     ├── casos_de_uso.md
     ├── diagrama_de_classes.md
     └── img/
+        └── diagrama_de_classes.png
+        └── tela_principal.png
+        └── tela_relatorio01.png
+        └── tela_relatorio02.png
+        └── tela_venda_ingressos.png
+```
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
