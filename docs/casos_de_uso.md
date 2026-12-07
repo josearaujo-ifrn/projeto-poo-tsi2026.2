@@ -49,3 +49,18 @@ flowchart LR
 - A2. Data/hora passada ou inválida: o modelo rejeita a operação e a interface informa o motivo.
 - A3. Evento com compras/ingressos registrados: a exclusão é bloqueada para preservar o histórico.
 - A4. Para cadastrar outro evento depois de selecionar um registro, o atendente usa “Limpar / Novo”. A seleção de um evento indica que o formulário está em modo de edição.
+
+## F2: Gerenciar setores
+
+**Ator principal:** Atendente/Operador.  
+**Objetivo:** cadastrar e manter os setores de um evento, definindo capacidade e preço-base.
+
+**Pré-condições:** existe pelo menos um evento cadastrado e selecionado.
+
+**Fluxo principal:**
+
+1. O atendente seleciona o evento na tabela.
+2. Informa o nome do setor, a capacidade e o preço-base.
+3. Seleciona “Salvar setor”.
+4. O sistema valida os dados e registra o setor vinculado ao evento.
+5. O atendente pode selecionar um setor existente para editar ou excluir, mediante confirmação.
