@@ -64,3 +64,11 @@ flowchart LR
 3. Seleciona “Salvar setor”.
 4. O sistema valida os dados e registra o setor vinculado ao evento.
 5. O atendente pode selecionar um setor existente para editar ou excluir, mediante confirmação.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Nenhum evento selecionado: o sistema solicita que um evento seja cadastrado ou selecionado.
+- A2. Nome vazio, capacidade não positiva ou preço-base não positivo: a operação é rejeitada.
+- A3. Nome de setor repetido no mesmo evento: o SQLite impede a duplicidade e a interface apresenta uma mensagem.
+- A4. Setor com ingressos registrados: a exclusão é impedida para preservar o histórico das vendas.
+- A5. Capacidade inferior ao número de ingressos ativos ou ao limite de meia-entrada já vendido: a atualização é rejeitada.
