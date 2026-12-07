@@ -72,3 +72,10 @@ flowchart LR
 - A3. Nome de setor repetido no mesmo evento: o SQLite impede a duplicidade e a interface apresenta uma mensagem.
 - A4. Setor com ingressos registrados: a exclusão é impedida para preservar o histórico das vendas.
 - A5. Capacidade inferior ao número de ingressos ativos ou ao limite de meia-entrada já vendido: a atualização é rejeitada.
+
+## F3: Gerenciar compradores
+
+**Ator principal:** Atendente/Operador.  
+**Objetivo:** cadastrar, consultar, editar e excluir os compradores.
+
+**Pré-condições:** a aplicação está aberta e a aba “Compradores” está disponível.
