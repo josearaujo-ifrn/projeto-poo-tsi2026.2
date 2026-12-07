@@ -13,3 +13,16 @@ flowchart LR
     F4([F4 - Vender ingressos])
     F5([F5 - Cancelar compra])
     F6([F6 - Consultar bilheteria])
+    A --- F1
+    A --- F2
+    A --- F3
+    A --- F4
+    A --- F5
+    A --- F6
+    F2 -. requer evento .-> F1
+    F4 -. utiliza .-> F1
+    F4 -. utiliza .-> F2
+    F4 -. utiliza .-> F3
+    F5 -. localiza .-> F4
+    F6 -. consulta .-> F1
+```
