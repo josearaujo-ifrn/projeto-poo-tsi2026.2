@@ -32,6 +32,7 @@ python main.py
 | F3 | Gestão de compradores | Completa |
 | F4 | Venda de ingressos | Completa |
 | F5 | Cancelamento de compras | Completa |
+| F6 | Bilheteria | Completa |
 ## Estrutura do projeto
 (árvore resumida de pastas e módulos, com uma linha sobre cada pacote)
 ## Documentação
