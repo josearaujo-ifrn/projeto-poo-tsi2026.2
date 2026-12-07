@@ -76,4 +76,4 @@ Classe abstrata e subclasses escolhidas; composições e agregações adotadas e
 ## Referências e uso de ferramentas
 Indique código de terceiros e o uso de ferramentas de IA, se houver.
 ## Limitações conhecidas
-O que não foi implementado ou funciona parcialmente.
+- Pagamentos reais, como por cartões de crédito/débito ou PIX não foram implementados.
