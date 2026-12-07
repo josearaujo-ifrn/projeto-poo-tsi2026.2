@@ -49,6 +49,11 @@ projeto-poo-tsi2026.2/
 │   ├── excecoes.py
 │   ├── ingressos.py
 │   └── setores.py
+├── interface/                     # Janelas e interação com o usuário
+│   ├── __init__.py
+│   └── janela_principal.py
+├── dados/                         # Persistência SQLite, separada do modelo e da interface
+│   ├── __init__.py
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
