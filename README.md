@@ -54,6 +54,11 @@ projeto-poo-tsi2026.2/
 │   └── janela_principal.py
 ├── dados/                         # Persistência SQLite, separada do modelo e da interface
 │   ├── __init__.py
+│   └── banco_dados.py
+└── docs/                          # Documentação do projeto e imagens da interface
+    ├── casos_de_uso.md
+    ├── diagrama_de_classes.md
+    └── img/
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
