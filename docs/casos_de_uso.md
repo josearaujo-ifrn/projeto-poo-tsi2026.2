@@ -35,3 +35,10 @@ flowchart LR
 **Pré-condições:** a aplicação está aberta e a aba “Eventos e setores” está disponível.
 
 **Fluxo principal:**
+
+1. O atendente abre a aba “Eventos e setores”.
+2. Para cadastrar, informa nome, local, data e hora futuras e seleciona “Salvar evento”.
+3. O sistema valida os dados no modelo e grava o evento no SQLite.
+4. A lista de eventos é atualizada e o formulário é limpo para um novo cadastro.
+5. Para editar, o atendente seleciona um evento da tabela, altera os dados e salva.
+6. Para excluir, seleciona o evento e confirma a operação.
