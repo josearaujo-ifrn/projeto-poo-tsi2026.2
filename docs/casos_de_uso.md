@@ -26,3 +26,5 @@ flowchart LR
     F5 -. localiza .-> F4
     F6 -. consulta .-> F1
 ```
+
+## F1: Gerenciar eventos
