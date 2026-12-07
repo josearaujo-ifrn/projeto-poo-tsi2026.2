@@ -94,3 +94,7 @@ flowchart LR
 - A1. Nome com menos de três caracteres, CPF diferente de 11 dígitos ou e-mail inválido: o sistema apresenta uma mensagem e não grava.
 - A2. CPF já cadastrado: a restrição de unicidade do banco impede a duplicidade.
 - A3. Comprador com compras registradas: a exclusão é impedida para preservar o histórico.
+
+## F4: Vender ingressos
+
+**Ator principal:** Atendente/Operador. 
