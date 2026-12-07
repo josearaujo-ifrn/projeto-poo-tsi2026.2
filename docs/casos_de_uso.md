@@ -42,3 +42,10 @@ flowchart LR
 4. A lista de eventos é atualizada e o formulário é limpo para um novo cadastro.
 5. Para editar, o atendente seleciona um evento da tabela, altera os dados e salva.
 6. Para excluir, seleciona o evento e confirma a operação.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Nome ou local vazio: o sistema apresenta uma mensagem de validação e não grava o evento.
+- A2. Data/hora passada ou inválida: o modelo rejeita a operação e a interface informa o motivo.
+- A3. Evento com compras/ingressos registrados: a exclusão é bloqueada para preservar o histórico.
+- A4. Para cadastrar outro evento depois de selecionar um registro, o atendente usa “Limpar / Novo”. A seleção de um evento indica que o formulário está em modo de edição.
