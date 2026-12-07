@@ -39,6 +39,11 @@ projeto-poo-tsi2026.2/
 ├── main.py                       # Inicialização da aplicação PySide6
 ├── requirements.txt              # Dependência com versão fixada
 ├── README.md                     # Guia de instalação, execução e visão geral
+├── .gitignore                    # Arquivos locais que não precisam ir ao Git
+├── modelo/
+│   ├── __init__.py
+│   ├── bilheteria.py
+│   ├── compradores.py
 ## Documentação
 - Casos de uso: docs/casos_de_uso.md
 - Diagrama de classes: docs/diagrama_de_classes.md
