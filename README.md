@@ -28,6 +28,7 @@ python main.py
 | ID | Funcionalidade | Situação (completa / parcial) |
 | --- | --- | --- |
 | F1 | Gestão de eventos | Completa |
+| F2 | Gestão de setores | Completa |
 ## Estrutura do projeto
 (árvore resumida de pastas e módulos, com uma linha sobre cada pacote)
 ## Documentação
