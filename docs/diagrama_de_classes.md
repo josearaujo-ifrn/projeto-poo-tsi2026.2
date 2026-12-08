@@ -5,6 +5,7 @@ A classe Ingresso é abstrata e herda ABC, do módulo abc. Ela possui 3 subclass
 A classe Setor possui uma lista de ingressos vendidos e seus métodos administram os ingressos.
 A classe Evento possui uma lista de setores e seus métodos administram os setores.
 A classe Comprador representa os dados dos compradores e não possui relacionamentos.
+A classe Compra possui uma lista de ingressos e seu método comprar_ingresso() adiciona ingressos comprados a lista.
 
 ## Diagrama de classes
 
