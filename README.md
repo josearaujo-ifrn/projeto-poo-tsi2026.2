@@ -93,6 +93,13 @@ Os atributos internos das classes são protegidos contra acesso e modificação 
 
 Para o tratamento de erros específicos das regras de negócio, foi desenvolvida uma hierarquia de exceções personalizadas. A classe IngressoError, que herda de Exception, funciona como classe-base para as demais exceções do sistema. A partir dela, são derivadas 25 exceções específicas para diversas situações. Essa estrutura permite identificar e tratar diferentes situações de erro de maneira organizada, facilitando a manutenção do código e possibilitando que a interface gráfica apresente mensagens adequadas ao usuário sem encerrar a aplicação.
 ## Referências e uso de ferramentas
-Indique código de terceiros e o uso de ferramentas de IA, se houver.
+- Documentação oficial do Python/Docs Python:
+  https://docs.python.org/3/
+
+- PythonGUIS - Tutorial PySide6:
+  https://www.pythonguis.com/pyside6-tutorial/#menu
+
+- Ferramentas de IA:
+  ChatGPT foi utilizado como apoio ao desenvolvimento e esclarecimento de dúvidas.
 ## Limitações conhecidas
 - Pagamentos reais, como por cartões de crédito/débito ou PIX não foram implementados.
