@@ -9,4 +9,4 @@ A classe Compra possui uma lista de ingressos e seu método comprar_ingresso() a
 A classe Bilheteria possui listas de eventos, compradores e compras, seus métodos administram seus elementos e operações.
 
 ## Diagrama de classes
-
+![Diagrama de Classes](img/diagrama_de_classes.png)
