@@ -98,3 +98,27 @@ flowchart LR
 ## F4: Vender ingressos
 
 **Ator principal:** Atendente/Operador. 
+**Objetivo:** registrar uma compra com um ou mais ingressos de tipos diferentes para um único evento.
+
+**Pré-condições:** existe um evento futuro com setores cadastrados e existe um comprador cadastrado.
+
+**Fluxo principal:**
+
+1. O atendente abre “Venda de ingressos” e seleciona o evento e o comprador.
+2. Seleciona um setor e o tipo de ingresso (inteira, meia-entrada ou VIP).
+3. Adiciona o ingresso ao carrinho. O sistema calcula o preço pelo método polimórfico `calcular_preco`.
+4. Repete os passos 2 e 3 para os demais ingressos, respeitando o limite de seis por compra.
+5. O sistema mostra a quantidade e o total do carrinho.
+6. O atendente seleciona “Finalizar compra”.
+7. O modelo valida os ingressos e o banco grava a compra e os códigos únicos.
+8. A interface apresenta o identificador da compra, o valor total e os códigos dos ingressos.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Carrinho vazio, ausência de evento/comprador ou carrinho de outro evento: a finalização é bloqueada.
+- A2. Sétimo ingresso: o sistema rejeita a inclusão por exceder o limite de seis.
+- A3. Setor lotado: a venda é rejeitada e a disponibilidade não é alterada.
+- A4. Limite de meia-entrada atingido: o modelo rejeita o ingresso de meia-entrada.
+- A5. Evento já ocorrido: a venda é bloqueada.
+- A6. Setor não pertence ao evento selecionado: a compra é rejeitada.
+- A7. Falha ao gravar a compra: a transação SQLite é revertida e o modelo é recarregado para não manter alterações inconsistentes.
