@@ -165,3 +165,12 @@ flowchart LR
 - A1. Não existem eventos cadastrados: a tela informa que é necessário cadastrar um evento.
 - A2. Evento sem vendas: o relatório apresenta quantidades e receita iguais a zero, e setores com ocupação de 0%.
 - A3. Compras canceladas: seus ingressos não são contabilizados nas vendas ativas nem na receita atual.
+
+## Regras do domínio contempladas
+
+- Inteira: 100% do preço-base; meia-entrada: 50%; VIP: 150%.
+- Até 6 ingressos por compra.
+- Meia-entrada limitada a `int(capacidade × 0,40)` ingressos por setor.
+- Não é permitida venda acima da capacidade nem para evento que já aconteceu.
+- Cancelamento permitido somente quando faltam pelo menos 24 horas para o início do evento.
+- O identificador de cada ingresso é gerado individualmente com UUID.
