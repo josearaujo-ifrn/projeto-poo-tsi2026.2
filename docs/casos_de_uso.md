@@ -122,3 +122,26 @@ flowchart LR
 - A5. Evento já ocorrido: a venda é bloqueada.
 - A6. Setor não pertence ao evento selecionado: a compra é rejeitada.
 - A7. Falha ao gravar a compra: a transação SQLite é revertida e o modelo é recarregado para não manter alterações inconsistentes.
+
+## F5: Cancelar compra
+
+**Ator principal:** Atendente/Operador.  
+**Objetivo:** cancelar uma compra elegível e devolver os ingressos à disponibilidade dos setores.
+
+**Pré-condições:** existe uma compra ativa registrada e o evento começa em pelo menos 24 horas.
+
+**Fluxo principal:**
+
+1. O atendente abre “Compras e cancelamentos”.
+2. Seleciona uma compra ativa.
+3. Solicita o cancelamento e confirma a operação.
+4. O modelo verifica a antecedência mínima de 24 horas.
+5. Os ingressos são removidos da ocupação dos setores e a compra é marcada como cancelada no SQLite.
+6. A interface atualiza o histórico e a disponibilidade.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Nenhuma compra selecionada: o sistema solicita uma seleção.
+- A2. Compra já cancelada: nova tentativa é rejeitada.
+- A3. Faltam menos de 24 horas para o evento ou o evento já começou: o cancelamento é impedido.
+- A4. O atendente desiste na confirmação: nenhuma alteração é realizada.
