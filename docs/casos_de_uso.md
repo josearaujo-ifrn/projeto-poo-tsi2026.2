@@ -145,3 +145,23 @@ flowchart LR
 - A2. Compra já cancelada: nova tentativa é rejeitada.
 - A3. Faltam menos de 24 horas para o evento ou o evento já começou: o cancelamento é impedido.
 - A4. O atendente desiste na confirmação: nenhuma alteração é realizada.
+
+## F6: Consultar bilheteria
+
+**Ator principal:** Atendente/Operador.  
+**Objetivo:** visualizar a quantidade vendida por tipo de ingresso, a receita total e a ocupação de cada setor de um evento.
+
+**Pré-condições:** existe pelo menos um evento cadastrado.
+
+**Fluxo principal:**
+
+1. O atendente abre “Bilheteria e relatórios”.
+2. Seleciona o evento desejado.
+3. A bilheteria calcula o resumo com base nos ingressos ativos de cada setor.
+4. A interface apresenta os totais de inteira, meia-entrada e VIP, a quantidade total, a receita e a ocupação/disponibilidade de cada setor.
+
+**Fluxos alternativos e de exceção:**
+
+- A1. Não existem eventos cadastrados: a tela informa que é necessário cadastrar um evento.
+- A2. Evento sem vendas: o relatório apresenta quantidades e receita iguais a zero, e setores com ocupação de 0%.
+- A3. Compras canceladas: seus ingressos não são contabilizados nas vendas ativas nem na receita atual.
